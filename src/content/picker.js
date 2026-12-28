@@ -353,3 +353,7 @@ var TagPickerDialog = {
 		}
 	}
 };
+
+// Started from here rather than an onload="" attribute: Zotero 11 is moving to block
+// inline handlers in its windows
+window.addEventListener("load", () => TagPickerDialog.init());

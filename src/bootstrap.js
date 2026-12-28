@@ -28,7 +28,9 @@ async function startup({ id, version, rootURI }) {
 		Zotero.logError(e);
 	}
 
-	Services.scriptloader.loadSubScript(rootURI + "tagpicker.js");
+	// Zotero 11 (Firefox 153) refuses to load a script from the plugin's .xpi unless asked
+	// with allowUnsafeURL; Zotero 10 ignores the option
+	Services.scriptloader.loadSubScriptWithOptions(rootURI + "tagpicker.js", { allowUnsafeURL: true });
 	TagPicker.init({ id, version, rootURI });
 	TagPicker.start();
 }

@@ -64,18 +64,24 @@ TagPicker = {
 				{
 					menuType: "menuitem",
 					l10nID: "tag-picker-menu-add",
-					onCommand: (event) => this.open(event.target.ownerGlobal, "add")
+					onCommand: (event) => this.open(this._eventWindow(event), "add")
 				},
 				{
 					menuType: "menuitem",
 					l10nID: "tag-picker-menu-remove",
-					onCommand: (event) => this.open(event.target.ownerGlobal, "remove")
+					onCommand: (event) => this.open(this._eventWindow(event), "remove")
 				}
 			]
 		});
 		if (!menuID) return false;
 		this._menuIDs.push(menuID);
 		return true;
+	},
+
+	// The window a menu command came from. Not event.target.ownerGlobal: Zotero 11
+	// (Firefox 153) renamed it documentGlobal, so it's undefined there.
+	_eventWindow(event) {
+		return event.target.ownerDocument?.defaultView || Zotero.getMainWindow();
 	},
 
 	// ---------- window wiring ----------
@@ -177,8 +183,15 @@ TagPicker = {
 		if (!mode) return;
 		// Only in the library view, where there is an item selection. An unknown value
 		// (Zotero renamed something) counts as the library, so the shortcut keeps working.
-		let tabType = win.Zotero_Tabs?.selectedType;
-		if (typeof tabType == "string" && tabType != "library") return;
+		// Zotero 11 has selectedIsLibrary, which also covers pinned and unloaded library tabs.
+		let isLibrary = win.Zotero_Tabs?.selectedIsLibrary;
+		if (typeof isLibrary == "boolean") {
+			if (!isLibrary) return;
+		}
+		else {
+			let tabType = win.Zotero_Tabs?.selectedType;
+			if (typeof tabType == "string" && tabType != "library") return;
+		}
 		// A letter shortcut must not swallow typing in a note, search box or field
 		if (spec.key.length == 1 && this._isTyping(event)) return;
 		event.preventDefault();

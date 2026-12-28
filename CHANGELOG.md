@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- **Works with Zotero 11** (and still Zotero 10). Zotero 11 switches off plugins that only declare Zotero 10.
+- Fixed for Zotero 11: "Add Tags…" and "Remove Tags…" on the item right-click menu did nothing.
+- The keyboard shortcut works in any library tab, including pinned ones and ones Zotero has unloaded in the background.
+- Under the hood: the picker window and the plugin's script load the way Zotero 11 asks, ahead of Zotero tightening those rules.
+
 ## 1.4.0
 
 - **Change how the list is built from the picker itself**: new **From: File · Library · Both** buttons, **Sort: Most used · A–Z** buttons and an **Automatic tags** box at the top of the picker (Add mode). The list updates at once, keeping your search and picks, and each choice is saved as the setting.
