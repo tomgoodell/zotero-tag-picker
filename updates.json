@@ -3,13 +3,13 @@
     "tag-picker@tomgoodell.github.io": {
       "updates": [
         {
-          "version": "1.4.0",
-          "update_link": "https://github.com/tomgoodell/zotero-tag-picker/releases/download/v1.4.0/zotero-tag-picker-1.4.0.xpi",
-          "update_hash": "sha256:76faa680beefc725404e79acf4228e2927cb4711ca1279faa448cdc4bbd19e3c",
+          "version": "1.5.0",
+          "update_link": "https://github.com/tomgoodell/zotero-tag-picker/releases/download/v1.5.0/zotero-tag-picker-1.5.0.xpi",
+          "update_hash": "sha256:f4f061fe8bd36548d53ade99ebdecaed54e119200ddf8ee642b7f54db324a859",
           "applications": {
             "zotero": {
               "strict_min_version": "10.0",
-              "strict_max_version": "10.*"
+              "strict_max_version": "11.*"
             }
           }
         }
